@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="McPayphone — archival home of one of the earliest crowdsourced payphone number directories.">
+  <title>McPayphone — Archival Home</title>
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #5f6368;
+      --blue: #1a73e8;
+      --blue-dark: #1558b0;
+      --pale: #f1f5fb;
+      --line: #dadce0;
+      --page: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(var(--page), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid #eee;
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+      position: relative;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: var(--ink); white-space: nowrap; font-weight: 700;
+      font-size: 20px; letter-spacing: -0.4px;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(145deg, #1a73e8, #1558b0);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .nav-toggle {
+      display: none;
+      width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--line); border-radius: 8px;
+      background: #fff; cursor: pointer;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 5px; flex-shrink: 0;
+    }
+    .nav-toggle:hover { background: #f6f9fe; border-color: #b6cef4; }
+    .nav-toggle-bar {
+      display: block; width: 18px; height: 2px;
+      background: var(--ink); border-radius: 1px;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; }
+    nav a {
+      color: #4b4f54; font-size: 14px; padding: 10px 14px; border-radius: 5px;
+      min-height: 44px; display: inline-flex; align-items: center;
+    }
+    nav a:hover, nav a[aria-current="page"] {
+      color: var(--blue); background: #f4f8ff; text-decoration: none;
+    }
+    .hero { padding: 64px 0 56px; background: linear-gradient(115deg, #f5f8fd 0%, #fff 68%); }
+    .hero-grid {
+      display: block;
+    }
+    .eyebrow {
+      color: var(--blue); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.6px; margin: 0 0 14px;
+    }
+    h1 {
+      max-width: 680px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -1.6px;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+    .lead {
+      max-width: 640px; color: var(--muted);
+      font-size: clamp(16px, 2.2vw, 19px); line-height: 1.7; margin: 0 0 24px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border-radius: 4px;
+      background: var(--blue); color: #fff; font-size: 14px; font-weight: 700;
+      box-shadow: 0 2px 4px #0000001a;
+    }
+    .button:hover { background: var(--blue-dark); color: #fff; text-decoration: none; }
+    .button.secondary {
+      background: #fff; color: var(--blue);
+      border: 1px solid var(--line); box-shadow: none;
+    }
+    .button.secondary:hover { background: #f6f9fe; }
+    .hero-side { display: flex; flex-direction: column; gap: 18px; }
+    .notice-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 18px 20px;
+    }
+    .notice-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .notice-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    section.content { padding: 64px 0; }
+    section.content.soft { background: #f8fafd; }
+    .section-heading {
+      font-size: clamp(24px, 3.5vw, 34px);
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+    .section-copy {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 850px;
+      margin: 0;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .feature-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 20px;
+    }
+    .feature-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .join {
+      text-align: center;
+      padding: 64px 0;
+      background: #f1f5fb;
+    }
+    .join .section-copy { margin: 0 auto 24px; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 32px, var(--page)); }
+      .header-inner {
+        min-height: auto;
+        padding: 12px 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand { font-size: 17px; }
+      .brand-mark { width: 36px; height: 36px; font-size: 12px; }
+      .nav-toggle { display: inline-flex; }
+      nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        box-shadow: 0 12px 32px #1d3b6418;
+        z-index: 20;
+      }
+      nav.is-open { display: flex; }
+      nav a {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 15px;
+        min-height: 44px;
+        border-radius: 6px;
+      }
+      .hero { padding: 40px 0 36px; }
+      h1 { letter-spacing: -1.2px; }
+      .lead { font-size: 16px; }
+      .actions { flex-direction: column; }
+      .actions .button { width: 100%; }
+      section.content { padding: 44px 0; }
+      .join { padding: 48px 0; }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 24px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="McPayphone home">
+        <span class="brand-mark" aria-hidden="true">MC</span>
+        <span>McPayphone</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="canada.html">Canada</a>
+        <a href="https://help.payfonemap.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Archival site</p>
+          <h1>Home of the McPayphone.</h1>
+          <p class="lead">
+            McPayphone was one of the earliest open efforts to catalog public payphone numbers across the United States and beyond. This site is preserved in archival form.
+          </p>
+          <div class="actions">
+            <a class="button" href="canada.html">Canada listings</a>
+            <a class="button secondary" href="https://help.payfonemap.com">Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="wrap">
+        <p class="eyebrow">About McPayphone</p>
+        <h2 class="section-heading">A pioneer in open payphone documentation</h2>
+        <p class="section-copy">
+          McPayphone began as a personal hobby inspired by the famous Mojave Desert Phone Booth. Over time the collection grew into a large directory of domestic and international payphone numbers, landmarks, and notes contributed by volunteers. It became a practical reference for researchers, investigators, and anyone trying to locate a working public phone.
+        </p>
+        <p class="section-copy" style="margin-top:18px">
+          The original hosting was lost when the site was removed by its previous provider. Much of the material was recovered from paper records and painstakingly re-entered. What remained was an incomplete but historically important snapshot of a vanishing piece of infrastructure.
+        </p>
+      </div>
+    </section>
+
+    <section class="content soft">
+      <div class="wrap">
+        <p class="eyebrow">Legacy at a glance</p>
+        <h2 class="section-heading">What McPayphone represented</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <strong>Crowdsourced from the start</strong>
+            <p>Contributors sent landmarks, street corners, and notes so others could find a working phone when they needed one.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Open information</strong>
+            <p>The project treated payphone numbers as public knowledge worth preserving, long before large mapping platforms existed.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Real-world utility</strong>
+            <p>Beyond curiosity, the directory was used in practical situations including research and locating people in need of contact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join">
+      <div class="wrap">
+        <p class="eyebrow">Get help</p>
+        <h2 class="section-heading">Questions or need support?</h2>
+        <p class="section-copy">
+          Visit the help center for answers and project information.
+        </p>
+        <div class="actions" style="justify-content:center">
+          <a class="button" href="https://help.payfonemap.com">Go to Support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 McPayphone</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('main-nav');
+      if (!toggle || !nav) return;
+
+      function setOpen(open) {
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        nav.classList.toggle('is-open', open);
+      }
+
+      toggle.addEventListener('click', function () {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!toggle.contains(e.target) && !nav.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.matchMedia('(min-width: 641px)').matches) setOpen(false);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="McPayphone Canada — archival payphone listings for Canadian locations.">
+  <title>Canada — McPayphone</title>
+  <style>
+    :root {
+      --ink: #202124;
+      --muted: #5f6368;
+      --blue: #1a73e8;
+      --blue-dark: #1558b0;
+      --pale: #f1f5fb;
+      --line: #dadce0;
+      --page: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(var(--page), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid #eee;
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+      position: relative;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: var(--ink); white-space: nowrap; font-weight: 700;
+      font-size: 20px; letter-spacing: -0.4px;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(145deg, #1a73e8, #1558b0);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .nav-toggle {
+      display: none;
+      width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--line); border-radius: 8px;
+      background: #fff; cursor: pointer;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 5px; flex-shrink: 0;
+    }
+    .nav-toggle:hover { background: #f6f9fe; border-color: #b6cef4; }
+    .nav-toggle-bar {
+      display: block; width: 18px; height: 2px;
+      background: var(--ink); border-radius: 1px;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; }
+    nav a {
+      color: #4b4f54; font-size: 14px; padding: 10px 14px; border-radius: 5px;
+      min-height: 44px; display: inline-flex; align-items: center;
+    }
+    nav a:hover, nav a[aria-current="page"] {
+      color: var(--blue); background: #f4f8ff; text-decoration: none;
+    }
+    .hero { padding: 48px 0 40px; background: linear-gradient(115deg, #f5f8fd 0%, #fff 68%); }
+    .eyebrow {
+      color: var(--blue); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.6px; margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+    .lead {
+      max-width: 640px; color: var(--muted);
+      font-size: 17px; line-height: 1.7; margin: 0;
+    }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 20px; border-radius: 4px;
+      background: var(--blue); color: #fff; font-size: 14px; font-weight: 700;
+      box-shadow: 0 2px 4px #0000001a;
+    }
+    .button:hover { background: var(--blue-dark); color: #fff; text-decoration: none; }
+    .button.secondary {
+      background: #fff; color: var(--blue);
+      border: 1px solid var(--line); box-shadow: none;
+    }
+    .button.secondary:hover { background: #f6f9fe; }
+    section.content { padding: 40px 0 64px; }
+    .section-heading {
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+    .section-copy {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0 0 28px;
+    }
+    .city-block {
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .city-name {
+      margin: 0;
+      padding: 12px 18px;
+      background: #f8fafd;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .listing-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .listing-table td {
+      padding: 11px 18px;
+      border-bottom: 1px solid #f0f1f3;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    .listing-table tr:last-child td { border-bottom: none; }
+    .listing-table .loc {
+      color: var(--muted);
+      width: 55%;
+    }
+    .listing-table .num {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .listing-table .note {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .notice {
+      border-left: 4px solid var(--blue);
+      padding: 10px 0 10px 16px;
+      color: #4f5660;
+      font-size: 14px;
+      margin: 0 0 28px;
+      background: #f8fafd;
+      border-radius: 0 8px 8px 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 32px, var(--page)); }
+      .header-inner {
+        min-height: auto;
+        padding: 12px 0;
+        gap: 12px;
+      }
+      .brand { font-size: 17px; }
+      .brand-mark { width: 36px; height: 36px; font-size: 12px; }
+      .nav-toggle { display: inline-flex; }
+      nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        box-shadow: 0 12px 32px #1d3b6418;
+        z-index: 20;
+      }
+      nav.is-open { display: flex; }
+      nav a {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 15px;
+        min-height: 44px;
+        border-radius: 6px;
+      }
+      .hero { padding: 32px 0 28px; }
+      section.content { padding: 28px 0 48px; }
+      .listing-table td {
+        padding: 10px 14px;
+        display: block;
+      }
+      .listing-table .loc { width: 100%; padding-bottom: 2px; }
+      .listing-table .num { padding-top: 0; }
+      .listing-table tr { border-bottom: 1px solid #f0f1f3; }
+      .listing-table tr:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 24px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="McPayphone home">
+        <span class="brand-mark" aria-hidden="true">MC</span>
+        <span>McPayphone</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="canada.html" aria-current="page">Canada</a>
+        <a href="https://help.payfonemap.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Archival listings</p>
+        <h1>Canada</h1>
+        <p class="lead">
+          Historical payphone numbers and landmarks from the McPayphone collection. These records are preserved as they were originally documented.
+        </p>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="wrap">
+        <div class="notice">
+          Locations were updated on December 15, 2026 and will not be updated any further for archival purposes. This data was recovered by PayFoneMap.
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Ange-Gardien, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">450-293-9077</td></tr>
+            <tr><td class="loc">—</td><td class="num">450-293-6797</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Barrie, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">City Hall</td><td class="num">705-726-2094</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Brampton, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Subway</td><td class="num">905-456-1169</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Brossard, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Quality Inn</td><td class="num">450-466-0406</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Burlington, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Burlington Skyway Bridge</td><td class="num">905-549-0342</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Chateauguay, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">McDonald's</td><td class="num">450-699-0559</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Daveluyville, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Service Station</td><td class="num">819-367-9907</td></tr>
+            <tr><td class="loc">—</td><td class="num">819-367-9959</td></tr>
+            <tr><td class="loc">—</td><td class="num">819-367-9976</td></tr>
+            <tr><td class="loc">—</td><td class="num">819-367-9916</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Georgetown, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Train Station</td><td class="num">905-873-9051</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Keswick, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Plaza</td><td class="num">905-476-1179</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Kitchener, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">519-893-4288</td></tr>
+            <tr><td class="loc">—</td><td class="num">519-749-9407</td></tr>
+            <tr><td class="loc">—</td><td class="num">519-749-9503</td></tr>
+            <tr><td class="loc">—</td><td class="num">519-749-9732</td></tr>
+            <tr><td class="loc">—</td><td class="num">519-749-9749</td></tr>
+            <tr><td class="loc">Mr Sub</td><td class="num">519-749-9081</td></tr>
+            <tr><td class="loc">Queen &amp; Duke St</td><td class="num">519-744-3349</td></tr>
+            <tr><td class="loc">—</td><td class="num">519-423-1885</td></tr>
+            <tr><td class="loc">—</td><td class="num">519-423-1886</td></tr>
+            <tr><td class="loc">Wink's Sunoco</td><td class="num">519-579-2111</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">London, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Walmart</td><td class="num">519-453-3762</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Manchester, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Haugen's BBQ Chicken</td><td class="num">905-985-5144</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Mariatown, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">613-923-8836</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Markham, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Coffee Time</td><td class="num">905-946-9953</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Mississauga, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">905-890-9020</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Montreal, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">514-843-0037</td></tr>
+            <tr><td class="loc">—</td><td class="num">514-931-1893</td></tr>
+            <tr><td class="loc">—</td><td class="num">514-935-0414</td></tr>
+            <tr><td class="loc">Mariner's House</td><td class="num">514-287-0479</td></tr>
+            <tr><td class="loc">Snowdon Metro Station</td><td class="num">514-738-0915</td></tr>
+            <tr><td class="loc">—</td><td class="num">514-340-9822</td></tr>
+            <tr><td class="loc">—</td><td class="num">514-340-0110</td></tr>
+            <tr><td class="loc">—</td><td class="num">514-340-9807</td></tr>
+            <tr><td class="loc">—</td><td class="num">514-340-9815</td></tr>
+            <tr><td class="loc">Vieux Cartier</td><td class="num">514-398-0388</td></tr>
+            <tr><td class="loc">Police Station</td><td class="num">514-522-8559</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Niagara Falls, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Rainbow Bridge Duty Free</td><td class="num">905-354-0641</td></tr>
+            <tr><td class="loc">—</td><td class="num">905-354-2599</td></tr>
+            <tr><td class="loc">—</td><td class="num">905-371-1945</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Orillia, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">City Hall</td><td class="num">705-326-1711</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Pointe-Claire, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Public Library</td><td class="num">514-630-0444</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Rockwood, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">519-856-9992</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Quebec City, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">418-525-0266</td></tr>
+            <tr><td class="loc">—</td><td class="num">418-525-0268</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Rivière-Rouge, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Train Station</td><td class="num">819-275-9007</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Ste-Madeleine, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Hwy 20E Rest Stop</td><td class="num">450-795-9923</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Saint-Césaire, QC</h2>
+          <table class="listing-table">
+            <tr><td class="loc">—</td><td class="num">450-469-9658</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Sarnia, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Ontario Tourist Info Bldg</td><td class="num">519-339-9970</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Toronto, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Observation Deck</td><td class="num">416-363-1873</td></tr>
+            <tr><td class="loc">—</td><td class="num">416-363-1832</td></tr>
+            <tr>
+              <td class="loc">—
+                <span class="note">mcpayphone (07-2011)</span>
+              </td>
+              <td class="num">416-368-2843</td>
+            </tr>
+            <tr><td class="loc">Harbourfront Marina Office</td><td class="num">416-203-9131</td></tr>
+            <tr><td class="loc">—</td><td class="num">416-203-9111</td></tr>
+            <tr><td class="loc">—</td><td class="num">416-250-9566</td></tr>
+            <tr><td class="loc">—</td><td class="num">416-250-9823</td></tr>
+            <tr><td class="loc">—</td><td class="num">416-250-9913</td></tr>
+            <tr><td class="loc">—</td><td class="num">416-967-9822</td></tr>
+          </table>
+        </div>
+
+        <div class="city-block">
+          <h2 class="city-name">Woodstock, ON</h2>
+          <table class="listing-table">
+            <tr><td class="loc">Super 8 Hotel</td><td class="num">519-421-0462</td></tr>
+          </table>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 McPayphone</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('main-nav');
+      if (!toggle || !nav) return;
+
+      function setOpen(open) {
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        nav.classList.toggle('is-open', open);
+      }
+
+      toggle.addEventListener('click', function () {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!toggle.contains(e.target) && !nav.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.matchMedia('(min-width: 641px)').matches) setOpen(false);
+      });
+    })();
+  </script>
+</body>
+</html>
