@@ -27,19 +27,7 @@
         --accent-soft: #3a2420;
       }
     }
-    body.dark-mode {
-      --bg: #141210;
-      --paper: #1c1916;
-      --ink: #f0ebe3;
-      --mute: #a89f92;
-      --line: #3a342c;
-      --accent: #e07060;
-      --accent-soft: #3a2420;
-    }
-    body.dark-mode .region-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font);
       background: var(--bg);
@@ -157,8 +145,8 @@
       padding: 12px 20px 16px;
     }
     .mobile-panel.open { display: block; }
-    .mobile-panel .region-select { width: 100%; margin-top: 8px; }
-    .mobile-panel a.btn { display: block; text-align: center; margin-bottom: 8px; }
+    .mobile-panel .region-select { width: 100%; margin-top: 6px; }
+    .mobile-panel label { display: block; }
 
     @media (max-width: 640px) {
       .nav-desktop { display: none; }
@@ -207,11 +195,10 @@
     footer {
       max-width: 880px;
       margin: 0 auto;
-      padding: 0 20px 40px;
+      padding: 16px 20px 40px;
       font-size: 0.75rem;
       color: var(--mute);
       border-top: 1px solid var(--line);
-      padding-top: 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px 16px;
@@ -224,16 +211,14 @@
   <header>
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" />
+        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" decoding="async" />
         MaricaNet <em>home</em>
       </a>
       <nav class="nav-desktop">
-        <a class="btn" href="directory/canada.html">Canada</a>
         <select class="region-select" id="region-nav" aria-label="Region">
           <option value="">Select a region</option>
           <option value="directory/canada.html">Canada</option>
         </select>
-        <button type="button" class="btn" id="btn-dark" title="Toggle dark mode">Dark</button>
       </nav>
       <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -241,8 +226,6 @@
     </div>
   </header>
   <div class="mobile-panel" id="mobile-panel">
-    <a class="btn" href="directory/canada.html">Canada</a>
-    <button type="button" class="btn" id="btn-dark-mobile" style="width:100%;margin-bottom:8px">Dark mode</button>
     <label>
       <span style="font-size:0.75rem;color:var(--mute)">Region</span>
       <select class="region-select" id="region-nav-mobile" aria-label="Region">
@@ -285,7 +268,6 @@
 
   <footer>
     <span>MaricaNet</span>
-    <span><a href="https://marica.payfonemap.com">marica.payfonemap.com</a></span>
   </footer>
 
   <script>
@@ -305,43 +287,15 @@
       ham.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    const DARK_KEY = 'maricanet-dark';
-    function applyDark(on) {
-      document.body.classList.toggle('dark-mode', on);
-      localStorage.setItem(DARK_KEY, on ? '1' : '0');
-      const label = on ? 'Light' : 'Dark';
-      const b1 = document.getElementById('btn-dark');
-      const b2 = document.getElementById('btn-dark-mobile');
-      if (b1) b1.textContent = label;
-      if (b2) b2.textContent = on ? 'Light mode' : 'Dark mode';
-    }
-    function toggleDark() {
-      applyDark(!document.body.classList.contains('dark-mode'));
-    }
-    // init: stored preference, else system
-    (function () {
-      const stored = localStorage.getItem(DARK_KEY);
-      if (stored === '1') applyDark(true);
-      else if (stored === '0') applyDark(false);
-      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyDark(true);
-    })();
-    document.getElementById('btn-dark')?.addEventListener('click', toggleDark);
-    document.getElementById('btn-dark-mobile')?.addEventListener('click', toggleDark);
-
     document.getElementById('btn-open-region')?.addEventListener('click', () => {
       const sel = document.getElementById('region-nav');
       const mobileSel = document.getElementById('region-nav-mobile');
-      const panel = document.getElementById('mobile-panel');
-      const ham = document.getElementById('hamburger');
-      // Desktop: focus / open native select
       if (sel && window.matchMedia('(min-width: 641px)').matches) {
         sel.focus();
-        // showPicker when supported
         if (typeof sel.showPicker === 'function') {
           try { sel.showPicker(); } catch (_) {}
         }
       } else {
-        // Mobile: open hamburger panel and focus region select
         if (panel) panel.classList.add('open');
         if (ham) ham.setAttribute('aria-expanded', 'true');
         if (mobileSel) {
