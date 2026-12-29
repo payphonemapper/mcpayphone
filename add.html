@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Submit a Payphone — MaricaNet</title>
+  <meta name="description" content="Submit a public payphone number and location to the MaricaNet directory." />
+  <style>
+    :root {
+      --bg: #f4f0e6;
+      --paper: #fffdf8;
+      --ink: #1a1612;
+      --mute: #6b6358;
+      --line: #d4cbb8;
+      --accent: #8b1e1e;
+      --accent-soft: #f3e4e0;
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --paper: #1c1916;
+        --ink: #f0ebe3;
+        --mute: #a89f92;
+        --line: #3a342c;
+        --accent: #e07060;
+        --accent-soft: #3a2420;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    a { color: var(--accent); }
+    header {
+      border-bottom: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img { height: 1.5rem; width: auto; display: block; }
+    .brand em {
+      font-style: normal;
+      font-weight: 500;
+      font-size: 0.65rem;
+      color: var(--mute);
+      margin-left: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .btn {
+      font: 600 0.85rem var(--font);
+      padding: 8px 13px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--accent-soft); }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn.primary:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .form-select {
+      font: 600 0.85rem var(--font);
+      padding: 8px 28px 8px 12px;
+      border: 2px solid var(--ink);
+      background-color: var(--paper);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231a1612' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+    @media (prefers-color-scheme: dark) {
+      .form-select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      }
+    }
+
+    main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+    .hero { margin-bottom: 28px; }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 0.98rem;
+      color: var(--mute);
+      max-width: 38rem;
+    }
+
+    /* Form card */
+    .form-card {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 24px;
+      max-width: 640px;
+    }
+    .fieldset {
+      border: 0;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .fieldset:last-of-type {
+      margin-bottom: 20px;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .fieldset legend {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      position: relative;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .field-label-row label { margin-bottom: 0; }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--mute);
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    .form-select {
+      width: 100%;
+      font: 500 0.95rem var(--font);
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      background-color: var(--bg);
+      color: var(--ink);
+      border-radius: 4px;
+      outline: none;
+    }
+    .form-select {
+      padding-right: 30px;
+      font-weight: 600;
+    }
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    .form-select:focus {
+      border-color: var(--accent);
+      background-color: var(--paper);
+    }
+
+    /* Info (i) button & popover */
+    .info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .info-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font: 700 0.7rem/1 Georgia, serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .info-btn:hover,
+    .info-btn:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      outline: none;
+    }
+    .info-tip {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      width: 240px;
+      max-width: 75vw;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 8px 10px;
+      border-radius: 4px;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .info-wrap:hover .info-tip,
+    .info-wrap:focus-within .info-tip,
+    .info-wrap.open .info-tip {
+      display: block;
+    }
+
+    /* Phone row */
+    .phone-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .phone-row { grid-template-columns: 1fr; }
+    }
+
+    /* Location grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .status-msg {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-msg.success {
+      border-color: var(--ink);
+      background: var(--bg);
+    }
+
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      font-size: 0.75rem;
+      color: var(--mute);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      justify-content: space-between;
+    }
+    footer a { color: var(--mute); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" onerror="this.style.display='none'" />
+        MaricaNet <em>submit</em>
+      </a>
+      <a class="btn" href="index.html">Go back to main menu</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Submit a payphone.</h1>
+      <p>
+        Add a public payphone number and its location to the MaricaNet directory.
+      </p>
+    </section>
+
+    <form class="form-card" id="submit-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <!-- Web3Forms configuration -->
+      <input type="hidden" name="access_key" value="2eea487c-e6ed-4933-bb4d-da11b60330ec" />
+      <input type="hidden" name="subject" value="New Payphone Submission — MaricaNet" />
+      <input type="hidden" name="from_name" value="MaricaNet Submit" />
+      <!-- Honeypot spam trap (keep hidden) -->
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
+      <!-- Contributor -->
+      <fieldset class="fieldset">
+        <legend>Contributor</legend>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="username">Name / Username</label>
+            <div class="info-wrap" id="username-info-wrap">
+              <button
+                type="button"
+                class="info-btn"
+                id="username-info-btn"
+                aria-label="Username policy"
+                aria-expanded="false"
+                aria-describedby="username-info-tip"
+              >i</button>
+              <div class="info-tip" id="username-info-tip" role="tooltip">
+                Usernames and handles must be appropriate. Offensive or impersonating names will not be listed.
+              </div>
+            </div>
+          </div>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="e.g. Jane Doe or @handle"
+            autocomplete="username"
+            required
+          />
+        </div>
+      </fieldset>
+
+      <!-- Phone number -->
+      <fieldset class="fieldset">
+        <legend>Payphone number</legend>
+        <div class="field">
+          <label for="phone">Calling code &amp; area code + phone number</label>
+          <div class="phone-row">
+            <select class="form-select" id="calling-code" name="callingCode" aria-label="Calling code">
+              <option value="+1" selected>🇨🇦 / 🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+61">🇦🇺 +61</option>
+              <option value="+64">🇳🇿 +64</option>
+              <option value="+353">🇮🇪 +353</option>
+              <option value="+33">🇫🇷 +33</option>
+              <option value="+49">🇩🇪 +49</option>
+              <option value="+31">🇳🇱 +31</option>
+              <option value="+34">🇪🇸 +34</option>
+              <option value="+39">🇮🇹 +39</option>
+              <option value="+81">🇯🇵 +81</option>
+              <option value="+82">🇰🇷 +82</option>
+              <option value="+52">🇲🇽 +52</option>
+              <option value="+55">🇧🇷 +55</option>
+              <option value="+91">🇮🇳 +91</option>
+            </select>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="705-999-1234"
+              inputmode="tel"
+              required
+            />
+          </div>
+          <p class="hint">Include the area code; omit the country calling code above.</p>
+        </div>
+      </fieldset>
+
+      <!-- Location -->
+      <fieldset class="fieldset">
+        <legend>Location</legend>
+        <div class="field">
+          <label for="location-address">Coordinates or address</label>
+          <input
+            type="text"
+            id="location-address"
+            name="address"
+            placeholder="e.g. 44.7501, -79.8834 or 123 Main St"
+          />
+          <p class="hint">Provide at least one location detail below.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="country">Country</label>
+            <input type="text" id="country" name="country" placeholder="e.g. Canada" autocomplete="country-name" />
+          </div>
+          <div class="field">
+            <label for="province">Province / State</label>
+            <input type="text" id="province" name="province" placeholder="e.g. Ontario" autocomplete="address-level1" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
+          <label for="postal">Postal code / ZIP code / Post code</label>
+          <input type="text" id="postal" name="postal" placeholder="e.g. M5V 1A1 or SW1Y 5BJ" autocomplete="postal-code" />
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn primary" id="submit-btn">Submit payphone</button>
+        <button type="reset" class="btn">Clear</button>
+      </div>
+
+      <div class="status-msg" id="status-msg" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <footer>
+    <span>MaricaNet</span>
+    <span><a href="https://marica.payfonemap.com">marica.payfonemap.com</a></span>
+  </footer>
+
+  <script>
+    // Toggleable (i) tooltip for mobile / click
+    const infoWrap = document.getElementById('username-info-wrap');
+    const infoBtn = document.getElementById('username-info-btn');
+    infoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = infoWrap.classList.toggle('open');
+      infoBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      infoWrap.classList.remove('open');
+      infoBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && infoWrap.classList.contains('open')) {
+        infoWrap.classList.remove('open');
+        infoBtn.setAttribute('aria-expanded', 'false');
+        infoBtn.focus();
+      }
+    });
+
+    // Guards: duplicate-phone tracking + 30-second cooldown
+    const SUBMITTED_KEY = 'maricanet_submitted_phones';
+    const COOLDOWN_KEY = 'maricanet_last_submit_ts';
+    const COOLDOWN_MS = 30000; // 30 seconds
+
+    const form = document.getElementById('submit-form');
+    const statusMsg = document.getElementById('status-msg');
+    const submitBtn = document.getElementById('submit-btn');
+    let cooldownTimer = null;
+
+    function normalizePhone(callingCode, rawPhone) {
+      return `${callingCode}${rawPhone}`.replace(/\D/g, '');
+    }
+
+    function getSubmittedPhones() {
+      try {
+        return JSON.parse(localStorage.getItem(SUBMITTED_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSubmittedPhone(normalized) {
+      try {
+        const list = getSubmittedPhones();
+        if (!list.includes(normalized)) {
+          list.push(normalized);
+          localStorage.setItem(SUBMITTED_KEY, JSON.stringify(list));
+        }
+      } catch {
+        // Ignore storage errors (e.g. private browsing)
+      }
+    }
+
+    function updateCooldownUI() {
+      let lastTs = 0;
+      try {
+        lastTs = parseInt(localStorage.getItem(COOLDOWN_KEY) || '0', 10);
+      } catch {
+        lastTs = 0;
+      }
+      const remaining = COOLDOWN_MS - (Date.now() - lastTs);
+
+      if (remaining > 0) {
+        const secs = Math.ceil(remaining / 1000);
+        submitBtn.disabled = true;
+        submitBtn.textContent = `Wait ${secs}s`;
+        if (!cooldownTimer) {
+          cooldownTimer = setInterval(updateCooldownUI, 500);
+        }
+        return true;
+      }
+
+      if (cooldownTimer) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+      }
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit payphone';
+      return false;
+    }
+
+    // Resume cooldown if page was refreshed right after submitting
+    updateCooldownUI();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Enforce cooldown
+      if (updateCooldownUI()) {
+        statusMsg.className = 'status-msg show';
+        statusMsg.innerHTML = '<strong>Please wait:</strong> You can submit another payphone in a few seconds.';
+        return;
+      }
+
+      const payload = {
+        access_key: form.access_key.value.trim(),
+        subject: form.subject.value,
+        from_name: form.from_name.value,
+        botcheck: form.botcheck.checked,
+        username: form.username.value.trim(),
+        fullNumber: `${form.callingCode.value} ${form.phone.value.trim()}`,
+        callingCode: form.callingCode.value,
+        phone: form.phone.value.trim(),
+        address: form.address.value.trim(),
+        country: form.country.value.trim(),
+        province: form.province.value.trim(),
+        postal: form.postal.value.trim(),
+      };
+
+      const hasLocation = payload.address || payload.country || payload.province || payload.postal;
+      if (!payload.username || !payload.phone || !hasLocation) {
+        statusMsg.className = 'status-msg show';
+        statusMsg.innerHTML = '<strong>Please complete the required fields:</strong> enter a name/username, phone number (with area code), and at least one location detail.';
+        return;
+      }
+
+      // Check for duplicate phone submission from this browser
+      const normalized = normalizePhone(payload.callingCode, payload.phone);
+      if (normalized.length < 7) {
+        statusMsg.className = 'status-msg show';
+        statusMsg.innerHTML = '<strong>Invalid phone number:</strong> Please include the full area code and phone number.';
+        return;
+      }
+      if (getSubmittedPhones().includes(normalized)) {
+        statusMsg.className = 'status-msg show';
+        statusMsg.innerHTML = '<strong>Already submitted:</strong> This phone number has already been sent from this browser.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusMsg.className = 'status-msg show success';
+      statusMsg.textContent = 'Submitting payphone...';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const result = await res.json();
+
+        if (res.ok && result.success) {
+          saveSubmittedPhone(normalized);
+          try {
+            localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+          } catch {}
+          statusMsg.className = 'status-msg show success';
+          statusMsg.innerHTML = '<strong>Submission received!</strong> Thanks for adding this payphone to MaricaNet.';
+          form.reset();
+          updateCooldownUI();
+        } else {
+          statusMsg.className = 'status-msg show';
+          statusMsg.innerHTML = `<strong>Submission failed:</strong> ${result.message || 'Please check your access key and try again.'}`;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit payphone';
+        }
+      } catch (err) {
+        statusMsg.className = 'status-msg show';
+        statusMsg.innerHTML = '<strong>Network error:</strong> Could not reach Web3Forms. Make sure you are online and viewing the page over HTTP/HTTPS.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit payphone';
+      }
+    });
+
+    form.addEventListener('reset', () => {
+      if (submitBtn.disabled) return;
+      if (!statusMsg.classList.contains('success')) {
+        statusMsg.className = 'status-msg';
+        statusMsg.innerHTML = '';
+      }
+    });
+  </script>
+</body>
+</html>

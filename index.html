@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MaricaNet — Payphone Number Directory</title>
+  <meta name="description" content="MaricaNet is an open directory of public payphone numbers, organized by country, province, and state." />
+  <style>
+    :root {
+      --bg: #f4f0e6;
+      --paper: #fffdf8;
+      --ink: #1a1612;
+      --mute: #6b6358;
+      --line: #d4cbb8;
+      --accent: #8b1e1e;
+      --accent-soft: #f3e4e0;
+      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --paper: #1c1916;
+        --ink: #f0ebe3;
+        --mute: #a89f92;
+        --line: #3a342c;
+        --accent: #e07060;
+        --accent-soft: #3a2420;
+      }
+    }
+    body.dark-mode {
+      --bg: #141210;
+      --paper: #1c1916;
+      --ink: #f0ebe3;
+      --mute: #a89f92;
+      --line: #3a342c;
+      --accent: #e07060;
+      --accent-soft: #3a2420;
+    }
+    body.dark-mode .region-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    a { color: var(--accent); }
+    header {
+      border-bottom: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img { height: 1.5rem; width: auto; display: block; }
+    .brand em {
+      font-style: normal;
+      font-weight: 500;
+      font-size: 0.65rem;
+      color: var(--mute);
+      margin-left: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      font: 600 0.85rem var(--font);
+      padding: 8px 13px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { background: var(--accent-soft); }
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .region-select {
+      font: 600 0.85rem var(--font);
+      padding: 8px 12px;
+      border: 2px solid var(--ink);
+      background-color: var(--paper);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      min-width: 9.5rem;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231a1612' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .region-select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      }
+    }
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      border-radius: 4px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0;
+    }
+    .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
+    }
+    .mobile-panel {
+      display: none;
+      border-bottom: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 12px 20px 16px;
+    }
+    .mobile-panel.open { display: block; }
+    .mobile-panel .region-select { width: 100%; margin-top: 8px; }
+    .mobile-panel a.btn { display: block; text-align: center; margin-bottom: 8px; }
+
+    @media (max-width: 640px) {
+      .nav-desktop { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+    .hero { margin-bottom: 36px; }
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--mute);
+      max-width: 38rem;
+      margin-bottom: 20px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .about {
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+    }
+    .about h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .about p {
+      font-size: 0.92rem;
+      color: var(--mute);
+      margin-bottom: 10px;
+      max-width: 42rem;
+    }
+    .about ul {
+      margin: 12px 0 0 1.2rem;
+      color: var(--mute);
+      font-size: 0.92rem;
+    }
+    .about li { margin-bottom: 4px; }
+
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+      font-size: 0.75rem;
+      color: var(--mute);
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      justify-content: space-between;
+    }
+    footer a { color: var(--mute); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" />
+        MaricaNet <em>home</em>
+      </a>
+      <nav class="nav-desktop">
+        <a class="btn" href="directory/canada.html">Canada</a>
+        <select class="region-select" id="region-nav" aria-label="Region">
+          <option value="">Select a region</option>
+          <option value="directory/canada.html">Canada</option>
+        </select>
+        <button type="button" class="btn" id="btn-dark" title="Toggle dark mode">Dark</button>
+      </nav>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="mobile-panel" id="mobile-panel">
+    <a class="btn" href="directory/canada.html">Canada</a>
+    <button type="button" class="btn" id="btn-dark-mobile" style="width:100%;margin-bottom:8px">Dark mode</button>
+    <label>
+      <span style="font-size:0.75rem;color:var(--mute)">Region</span>
+      <select class="region-select" id="region-nav-mobile" aria-label="Region">
+        <option value="">Select a region</option>
+        <option value="directory/canada.html">Canada</option>
+      </select>
+    </label>
+  </div>
+
+  <main>
+    <section class="hero">
+      <h1>Public payphone numbers, organized.</h1>
+      <p>
+        MaricaNet is an open directory of payphone numbers by country, province, and state.
+        Search landmarks, copy numbers, and dial from other countries with adjustable exit codes.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn primary" id="btn-open-region">Select a region</button>
+        <a class="btn" href="add.html">Send The Digits</a>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>About MaricaNet</h2>
+      <p>
+        MaricaNet focuses on the classic payphone <strong>number list</strong>: city, landmark, and phone number.
+        Browse by country, then by province or state.
+      </p>
+      <p>
+        Listings may be historical. Many payphones have been removed — verify before you travel.
+      </p>
+      <ul>
+        <li>Organized by country and province / state</li>
+        <li>Search city, landmark, or number</li>
+        <li>International dial formatting (exit code + country code)</li>
+        <li>Appearance settings: colour, font, contrast, invert</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>MaricaNet</span>
+    <span><a href="https://marica.payfonemap.com">marica.payfonemap.com</a></span>
+  </footer>
+
+  <script>
+    function bindRegion(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', function () {
+        if (this.value) window.location.href = this.value;
+      });
+    }
+    bindRegion('region-nav');
+    bindRegion('region-nav-mobile');
+    const ham = document.getElementById('hamburger');
+    const panel = document.getElementById('mobile-panel');
+    ham.addEventListener('click', () => {
+      const open = panel.classList.toggle('open');
+      ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    const DARK_KEY = 'maricanet-dark';
+    function applyDark(on) {
+      document.body.classList.toggle('dark-mode', on);
+      localStorage.setItem(DARK_KEY, on ? '1' : '0');
+      const label = on ? 'Light' : 'Dark';
+      const b1 = document.getElementById('btn-dark');
+      const b2 = document.getElementById('btn-dark-mobile');
+      if (b1) b1.textContent = label;
+      if (b2) b2.textContent = on ? 'Light mode' : 'Dark mode';
+    }
+    function toggleDark() {
+      applyDark(!document.body.classList.contains('dark-mode'));
+    }
+    // init: stored preference, else system
+    (function () {
+      const stored = localStorage.getItem(DARK_KEY);
+      if (stored === '1') applyDark(true);
+      else if (stored === '0') applyDark(false);
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyDark(true);
+    })();
+    document.getElementById('btn-dark')?.addEventListener('click', toggleDark);
+    document.getElementById('btn-dark-mobile')?.addEventListener('click', toggleDark);
+
+    document.getElementById('btn-open-region')?.addEventListener('click', () => {
+      const sel = document.getElementById('region-nav');
+      const mobileSel = document.getElementById('region-nav-mobile');
+      const panel = document.getElementById('mobile-panel');
+      const ham = document.getElementById('hamburger');
+      // Desktop: focus / open native select
+      if (sel && window.matchMedia('(min-width: 641px)').matches) {
+        sel.focus();
+        // showPicker when supported
+        if (typeof sel.showPicker === 'function') {
+          try { sel.showPicker(); } catch (_) {}
+        }
+      } else {
+        // Mobile: open hamburger panel and focus region select
+        if (panel) panel.classList.add('open');
+        if (ham) ham.setAttribute('aria-expanded', 'true');
+        if (mobileSel) {
+          mobileSel.focus();
+          if (typeof mobileSel.showPicker === 'function') {
+            try { mobileSel.showPicker(); } catch (_) {}
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
