@@ -15,7 +15,10 @@
       --accent: #8b1e1e;
       --accent-soft: #f3e4e0;
       --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --text-scale: 1;
     }
+    html { font-size: calc(16px * var(--text-scale)); }
+
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #141210;
@@ -27,6 +30,43 @@
         --accent-soft: #3a2420;
       }
     }
+    body.dark-mode {
+      --bg: #141210;
+      --paper: #1c1916;
+      --ink: #f0ebe3;
+      --mute: #a89f92;
+      --line: #3a342c;
+      --accent: #e07060;
+      --accent-soft: #3a2420;
+    }
+    body.high-contrast {
+      --bg: #000;
+      --paper: #000;
+      --ink: #fff;
+      --mute: #ccc;
+      --line: #666;
+      --accent: #ff0;
+      --accent-soft: #333;
+    }
+    body.inverted {
+      filter: invert(1) hue-rotate(180deg);
+    }
+    body.canada-mode {
+      --accent: #d80621;
+      --accent-soft: #fde8eb;
+    }
+    body.canada-mode:not(.high-contrast):not(.dark-mode) {
+      --bg: #f7f5f0;
+      --paper: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body.canada-mode:not(.high-contrast):not(.dark-mode) {
+        --bg: #141210;
+        --paper: #1c1916;
+        --accent-soft: #3a2420;
+      }
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font);
@@ -42,7 +82,7 @@
       padding: 14px 20px;
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
     }
     .header-inner {
       max-width: 880px;
@@ -61,8 +101,9 @@
       font-weight: 800;
       font-size: 1.25rem;
       letter-spacing: -0.02em;
+      min-width: 0;
     }
-    .brand img { height: 1.5rem; width: auto; display: block; }
+    .brand img { height: 1.5rem; width: auto; display: block; flex-shrink: 0; }
     .brand em {
       font-style: normal;
       font-weight: 500;
@@ -72,10 +113,11 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    .nav-desktop {
+    .header-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .btn {
       font: 600 0.85rem var(--font);
@@ -100,57 +142,54 @@
     }
     .region-select {
       font: 600 0.85rem var(--font);
-      padding: 8px 12px;
+      padding: 8px 28px 8px 12px;
       border: 2px solid var(--ink);
       background-color: var(--paper);
       color: var(--ink);
       border-radius: 4px;
       cursor: pointer;
       min-width: 9.5rem;
+      flex-shrink: 0;
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231a1612' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 10px center;
-      padding-right: 28px;
     }
     @media (prefers-color-scheme: dark) {
       .region-select {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
       }
     }
-    .hamburger {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      border-radius: 4px;
+    body.dark-mode .region-select,
+    body.high-contrast .region-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    }
+    .icon-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.35rem;
+      line-height: 1;
+      padding: 4px;
       cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-      padding: 0;
+      border-radius: 4px;
+      text-decoration: none;
     }
-    .hamburger span {
+    .icon-btn svg {
+      width: 1.25rem;
+      height: 1.25rem;
       display: block;
-      width: 18px;
-      height: 2px;
-      background: var(--ink);
     }
-    .mobile-panel {
-      display: none;
-      border-bottom: 2px solid var(--ink);
-      background: var(--paper);
-      padding: 12px 20px 16px;
-    }
-    .mobile-panel.open { display: block; }
-    .mobile-panel .region-select { width: 100%; margin-top: 6px; }
-    .mobile-panel label { display: block; }
+    .icon-btn:hover { color: var(--accent); }
+    .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    @media (max-width: 640px) {
-      .nav-desktop { display: none; }
-      .hamburger { display: flex; }
+    @media (max-width: 560px) {
+      .region-select { min-width: 0; max-width: 8.5rem; }
+      .brand em { display: none; }
+      .header-nav { gap: 6px; }
     }
 
     main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
@@ -192,6 +231,106 @@
     }
     .about li { margin-bottom: 4px; }
 
+    /* Settings panel */
+    .settings-panel {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(320px, 92vw);
+      background: var(--paper);
+      border-left: 2px solid var(--ink);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+    }
+    .settings-panel.open { transform: translateX(0); }
+    .settings-panel header {
+      position: static;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .settings-panel header h2 { font-size: 1rem; }
+    .settings-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+    }
+    .set-group { margin-bottom: 20px; }
+    .set-group h3 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mute);
+      margin-bottom: 8px;
+    }
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+    .set-row label { flex: 1; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+    .swatch {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch.active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+    .toggle {
+      width: 42px; height: 24px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .toggle.on { background: var(--accent); border-color: var(--accent); }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      transition: transform 0.15s;
+    }
+    .toggle.on::after {
+      transform: translateX(18px);
+      background: #fff;
+    }
+    input[type=range] { width: 110px; accent-color: var(--accent); }
+    .font-picks { display: flex; flex-direction: column; gap: 6px; }
+    .font-pick {
+      text-align: left;
+      padding: 8px 10px;
+      border: 2px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .font-pick.active { border-color: var(--ink); background: var(--accent-soft); }
+
+    .backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: 90;
+      display: none;
+    }
+    .backdrop.open { display: block; }
+
     footer {
       max-width: 880px;
       margin: 0 auto;
@@ -205,6 +344,21 @@
       justify-content: space-between;
     }
     footer a { color: var(--mute); }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      z-index: 200;
+      transition: transform 0.2s ease;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -214,26 +368,21 @@
         <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" decoding="async" />
         MaricaNet <em>home</em>
       </a>
-      <nav class="nav-desktop">
+      <nav class="header-nav">
         <select class="region-select" id="region-nav" aria-label="Region">
-          <option value="">Select a region</option>
+          <option value="" selected>Select a region</option>
           <option value="directory/canada.html">Canada</option>
         </select>
+        <a class="icon-btn" href="index.html" title="Home" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h5v-6h4v6h5V9.5" />
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">⚙</button>
       </nav>
-      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
-  <div class="mobile-panel" id="mobile-panel">
-    <label>
-      <span style="font-size:0.75rem;color:var(--mute)">Region</span>
-      <select class="region-select" id="region-nav-mobile" aria-label="Region">
-        <option value="">Select a region</option>
-        <option value="directory/canada.html">Canada</option>
-      </select>
-    </label>
-  </div>
 
   <main>
     <section class="hero">
@@ -270,42 +419,234 @@
     <span>MaricaNet</span>
   </footer>
 
+  <!-- Settings -->
+  <div class="backdrop" id="settings-backdrop"></div>
+  <aside class="settings-panel" id="settings-panel" aria-label="Settings">
+    <header>
+      <h2>Settings</h2>
+      <button type="button" class="btn" id="settings-close" style="padding:4px 10px">✕</button>
+    </header>
+    <div class="settings-body">
+      <div class="set-group">
+        <h3>Accent colour</h3>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="set-group">
+        <h3>Font</h3>
+        <div class="font-picks" id="font-picks"></div>
+      </div>
+      <div class="set-group">
+        <h3>Text size</h3>
+        <div class="set-row">
+          <label for="text-scale">Scale</label>
+          <input type="range" id="text-scale" min="0.85" max="1.35" step="0.05" value="1" />
+        </div>
+      </div>
+      <div class="set-group">
+        <h3>Display</h3>
+        <div class="set-row">
+          <label>Dark mode</label>
+          <button type="button" class="toggle" id="tog-dark" aria-pressed="false"></button>
+        </div>
+        <div class="set-row">
+          <label>High contrast</label>
+          <button type="button" class="toggle" id="tog-contrast" aria-pressed="false"></button>
+        </div>
+        <div class="set-row">
+          <label>Invert colours</label>
+          <button type="button" class="toggle" id="tog-invert" aria-pressed="false"></button>
+        </div>
+        <div class="set-row">
+          <label>Canada mode</label>
+          <button type="button" class="toggle" id="tog-canada" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="set-group">
+        <button type="button" class="btn" id="btn-reset-settings" style="width:100%">Reset appearance</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast"></div>
+
   <script>
-    function bindRegion(id) {
+    const SETTINGS_KEY = 'maricanet-settings-v1';
+    const COLOURS = [
+      { id: 'crimson', hex: '#8b1e1e' },
+      { id: 'maple', hex: '#d80621' },
+      { id: 'navy', hex: '#1a365d' },
+      { id: 'forest', hex: '#276749' },
+      { id: 'amber', hex: '#b7791f' },
+      { id: 'slate', hex: '#4a5568' },
+      { id: 'violet', hex: '#6b46c1' },
+      { id: 'teal', hex: '#0d9488' },
+    ];
+    const FONTS = [
+      { id: 'system', label: 'System', stack: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+      { id: 'serif', label: 'Serif', stack: 'Georgia, "Times New Roman", serif' },
+      { id: 'mono', label: 'Monospace', stack: '"IBM Plex Mono", "Cascadia Code", ui-monospace, monospace' },
+      { id: 'readable', label: 'Readable', stack: '"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif' },
+    ];
+
+    let settings = {
+      colour: 'crimson',
+      font: 'system',
+      textScale: 1,
+      highContrast: false,
+      invert: false,
+      canadaMode: false,
+      darkMode: false,
+    };
+
+    function setToggle(id, on) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.addEventListener('change', function () {
+      el.classList.toggle('on', !!on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    function applySettings() {
+      const root = document.documentElement;
+      const body = document.body;
+      const col = COLOURS.find(c => c.id === settings.colour) || COLOURS[0];
+      root.style.setProperty('--accent', col.hex);
+      root.style.setProperty('--accent-soft', settings.highContrast ? '#333' : col.hex + '22');
+
+      const font = FONTS.find(f => f.id === settings.font) || FONTS[0];
+      root.style.setProperty('--font', font.stack);
+      root.style.setProperty('--text-scale', settings.textScale);
+
+      body.classList.toggle('dark-mode', !!settings.darkMode);
+      body.classList.toggle('high-contrast', !!settings.highContrast);
+      body.classList.toggle('inverted', !!settings.invert);
+      body.classList.toggle('canada-mode', !!settings.canadaMode);
+
+      document.querySelectorAll('.swatch').forEach(s => {
+        s.classList.toggle('active', s.dataset.id === settings.colour);
+      });
+      document.querySelectorAll('.font-pick').forEach(f => {
+        f.classList.toggle('active', f.dataset.id === settings.font);
+      });
+      document.getElementById('text-scale').value = settings.textScale;
+      setToggle('tog-dark', settings.darkMode);
+      setToggle('tog-contrast', settings.highContrast);
+      setToggle('tog-invert', settings.invert);
+      setToggle('tog-canada', settings.canadaMode);
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      try { localStorage.setItem('maricanet-dark', settings.darkMode ? '1' : '0'); } catch (_) {}
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) settings = { ...settings, ...JSON.parse(raw) };
+      } catch (_) {}
+      try {
+        const d = localStorage.getItem('maricanet-dark');
+        if (d === '1') settings.darkMode = true;
+        else if (d === '0') settings.darkMode = false;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) settings.darkMode = true;
+      } catch (_) {}
+      applySettings();
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function openSettings() {
+      document.getElementById('settings-panel').classList.add('open');
+      document.getElementById('settings-backdrop').classList.add('open');
+    }
+    function closeSettings() {
+      document.getElementById('settings-panel').classList.remove('open');
+      document.getElementById('settings-backdrop').classList.remove('open');
+    }
+
+    document.getElementById('swatches').innerHTML = COLOURS.map(c =>
+      `<button type="button" class="swatch" data-id="${c.id}" style="background:${c.hex}" title="${c.id}"></button>`
+    ).join('');
+    document.getElementById('font-picks').innerHTML = FONTS.map(f =>
+      `<button type="button" class="font-pick" data-id="${f.id}" style="font-family:${f.stack}">${f.label}</button>`
+    ).join('');
+
+    document.getElementById('swatches').addEventListener('click', e => {
+      const s = e.target.closest('.swatch');
+      if (!s) return;
+      settings.colour = s.dataset.id;
+      saveSettings();
+      applySettings();
+    });
+    document.getElementById('font-picks').addEventListener('click', e => {
+      const f = e.target.closest('.font-pick');
+      if (!f) return;
+      settings.font = f.dataset.id;
+      saveSettings();
+      applySettings();
+    });
+    document.getElementById('text-scale').addEventListener('input', e => {
+      settings.textScale = parseFloat(e.target.value);
+      saveSettings();
+      applySettings();
+    });
+    document.getElementById('tog-dark').addEventListener('click', () => {
+      settings.darkMode = !settings.darkMode;
+      saveSettings();
+      applySettings();
+    });
+    document.getElementById('tog-contrast').addEventListener('click', () => {
+      settings.highContrast = !settings.highContrast;
+      saveSettings();
+      applySettings();
+    });
+    document.getElementById('tog-invert').addEventListener('click', () => {
+      settings.invert = !settings.invert;
+      saveSettings();
+      applySettings();
+    });
+    document.getElementById('tog-canada').addEventListener('click', () => {
+      settings.canadaMode = !settings.canadaMode;
+      if (settings.canadaMode) settings.colour = 'maple';
+      saveSettings();
+      applySettings();
+    });
+    document.getElementById('btn-reset-settings').addEventListener('click', () => {
+      settings = {
+        colour: 'crimson', font: 'system', textScale: 1,
+        highContrast: false, invert: false, canadaMode: false, darkMode: false,
+      };
+      saveSettings();
+      applySettings();
+      toast('Appearance reset');
+    });
+
+    document.getElementById('btn-settings').addEventListener('click', openSettings);
+    document.getElementById('settings-close').addEventListener('click', closeSettings);
+    document.getElementById('settings-backdrop').addEventListener('click', closeSettings);
+
+    const regionNav = document.getElementById('region-nav');
+    if (regionNav) {
+      regionNav.addEventListener('change', function () {
         if (this.value) window.location.href = this.value;
       });
     }
-    bindRegion('region-nav');
-    bindRegion('region-nav-mobile');
-    const ham = document.getElementById('hamburger');
-    const panel = document.getElementById('mobile-panel');
-    ham.addEventListener('click', () => {
-      const open = panel.classList.toggle('open');
-      ham.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
 
     document.getElementById('btn-open-region')?.addEventListener('click', () => {
-      const sel = document.getElementById('region-nav');
-      const mobileSel = document.getElementById('region-nav-mobile');
-      if (sel && window.matchMedia('(min-width: 641px)').matches) {
-        sel.focus();
-        if (typeof sel.showPicker === 'function') {
-          try { sel.showPicker(); } catch (_) {}
-        }
-      } else {
-        if (panel) panel.classList.add('open');
-        if (ham) ham.setAttribute('aria-expanded', 'true');
-        if (mobileSel) {
-          mobileSel.focus();
-          if (typeof mobileSel.showPicker === 'function') {
-            try { mobileSel.showPicker(); } catch (_) {}
-          }
-        }
+      if (!regionNav) return;
+      regionNav.focus();
+      if (typeof regionNav.showPicker === 'function') {
+        try { regionNav.showPicker(); } catch (_) {}
       }
     });
+
+    loadSettings();
   </script>
 </body>
 </html>
