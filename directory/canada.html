@@ -19,6 +19,18 @@
     }
     html { font-size: calc(16px * var(--text-scale)); }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --paper: #1c1916;
+        --ink: #f0ebe3;
+        --mute: #a89f92;
+        --line: #3a342c;
+        --accent: #e07060;
+        --accent-soft: #3a2420;
+      }
+    }
+
     body.dark-mode {
       --bg: #141210;
       --paper: #1c1916;
@@ -29,7 +41,7 @@
       --accent-soft: #3a2420;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font);
       background: var(--bg);
@@ -53,14 +65,21 @@
       --accent: #d80621;
       --accent-soft: #fde8eb;
     }
-    body.canada-mode:not(.high-contrast) {
+    body.canada-mode:not(.high-contrast):not(.dark-mode) {
       --bg: #f7f5f0;
       --paper: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body.canada-mode:not(.high-contrast):not(.dark-mode) {
+        --bg: #141210;
+        --paper: #1c1916;
+        --accent-soft: #3a2420;
+      }
     }
     header {
       border-bottom: 2px solid var(--ink);
       background: var(--paper);
-      padding: 16px 20px 12px;
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -69,26 +88,89 @@
       max-width: 1000px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 10px 16px;
+      gap: 12px;
       justify-content: space-between;
     }
-    h1 {
-      font-size: 1.5rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
       font-weight: 800;
+      font-size: 1.2rem;
       letter-spacing: -0.02em;
+      min-width: 0;
     }
-    h1 em {
+    .brand img { height: 1.45rem; width: auto; display: block; flex-shrink: 0; }
+    .brand em {
       font-style: normal;
       font-weight: 500;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       color: var(--mute);
-      margin-left: 6px;
+      margin-left: 4px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .region-select {
+      font: 600 0.85rem var(--font);
+      padding: 8px 28px 8px 12px;
+      border: 2px solid var(--ink);
+      background-color: var(--paper);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      min-width: 9.5rem;
+      flex-shrink: 0;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231a1612' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+    @media (prefers-color-scheme: dark) {
+      .region-select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      }
+    }
+    body.dark-mode .region-select,
+    body.high-contrast .region-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f0ebe3' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    }
+    .icon-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.35rem;
+      line-height: 1;
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .icon-btn svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      display: block;
+    }
+    .icon-btn:hover { color: var(--accent); }
+    .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 560px) {
+      .region-select { min-width: 0; max-width: 8.5rem; }
+      .brand em { display: none; }
+      .header-nav { gap: 6px; }
+    }
+
     main {
       max-width: 1000px;
       margin: 0 auto;
@@ -221,6 +303,7 @@
       padding: 48px 16px;
       color: var(--mute);
     }
+    .empty-state a { color: var(--accent); }
 
     /* Settings panel */
     .settings-panel {
@@ -335,36 +418,6 @@
     }
     .backdrop.open { display: block; }
 
-    /* Modal */
-    .modal-bg {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.4);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 110;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      border-radius: 6px;
-      width: 100%;
-      max-width: 400px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal header {
-      position: static;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal header h3 { font-size: 0.95rem; }
-    .modal .body { padding: 12px 14px; }
     .form-row { margin-bottom: 11px; }
     .form-row label {
       display: block;
@@ -387,23 +440,14 @@
     .form-row input:focus, .form-row textarea:focus, .form-row select:focus {
       border-color: var(--ink);
     }
-    .form-row textarea { min-height: 56px; resize: vertical; font-weight: 400; }
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      padding: 10px 14px 14px;
-      border-top: 1px solid var(--line);
-    }
 
     footer {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 0 16px 36px;
+      padding: 14px 16px 36px;
       font-size: 0.75rem;
       color: var(--mute);
       border-top: 1px solid var(--line);
-      padding-top: 14px;
     }
 
     #toast {
@@ -424,86 +468,40 @@
     @media (max-width: 560px) {
       td.note { display: none; }
     }
-
-    .hamburger {
-      display: none;
-      width: 42px; height: 42px;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      border-radius: 4px;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-      padding: 0;
-    }
-    .hamburger span {
-      display: block;
-      width: 18px; height: 2px;
-      background: var(--ink);
-    }
-    .mobile-panel {
-      display: none;
-      border-bottom: 2px solid var(--ink);
-      background: var(--paper);
-      padding: 12px 20px 16px;
-    }
-    .mobile-panel.open { display: block; }
-    .mobile-panel .btn {
-      display: block;
-      text-align: center;
-      margin-bottom: 8px;
-      text-decoration: none;
-    }
-    @media (max-width: 720px) {
-      .nav-desktop { display: none !important; }
-      .hamburger { display: flex; }
-    }
-    a.btn { text-decoration: none; display: inline-block; }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <a class="brand" href="../index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-size:1.2rem;letter-spacing:-0.02em">
-        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" style="height:1.45rem;width:auto;display:block" />
-        MaricaNet <em style="font-style:normal;font-weight:500;font-size:0.65rem;color:var(--mute);margin-left:4px;letter-spacing:0.06em;text-transform:uppercase">canada</em>
+      <a class="brand" href="../index.html">
+        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" decoding="async" />
+        MaricaNet <em>canada</em>
       </a>
-      <nav class="nav-desktop" style="display:flex;align-items:center;gap:10px">
-        <a class="btn" href="../index.html">Home</a>
-        <select class="region-select" id="region-nav" aria-label="Region" style="font:600 0.85rem var(--font);padding:8px 28px 8px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer;min-width:9.5rem;appearance:none;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231a1612' d='M1 1l5 5 5-5'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 10px center">
-          <option value="">Region</option>
+      <nav class="header-nav">
+        <select class="region-select" id="region-nav" aria-label="Region">
+          <option value="">Select a region</option>
           <option value="canada.html" selected>Canada</option>
         </select>
-        <button class="btn" id="btn-settings" title="Settings">⚙ Settings</button>
+        <a class="icon-btn" href="../index.html" title="Home" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h5v-6h4v6h5V9.5" />
+          </svg>
+        </a>
+        <button type="button" class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">⚙</button>
       </nav>
-      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
-  <div class="mobile-panel" id="mobile-panel">
-    <a class="btn" href="../index.html">Home</a>
-    <button class="btn" id="btn-settings-mobile" style="width:100%;margin-bottom:8px">⚙ Settings</button>
-    <label>
-      <span style="font-size:0.75rem;color:var(--mute)">Region</span>
-      <select class="region-select" id="region-nav-mobile" aria-label="Region" style="width:100%;margin-top:6px;font:600 0.85rem var(--font);padding:8px 12px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px">
-        <option value="">Choose region…</option>
-        <option value="canada.html" selected>Canada</option>
-      </select>
-    </label>
-  </div>
 
   <main>
     <div class="toolbar">
       <div class="search">
         <input type="search" id="q" placeholder="Search city, landmark, or number…" autocomplete="off" />
       </div>
-      <select id="province-filter">
+      <select id="province-filter" aria-label="Filter by province">
         <option value="">All provinces</option>
       </select>
-      <button class="btn primary" id="btn-add">＋ Add</button>
+      <a class="btn primary" id="btn-add" href="../add.html">＋ Add</a>
     </div>
 
     <div class="stats">
@@ -523,7 +521,7 @@
   <aside class="settings-panel" id="settings-panel" aria-label="Settings">
     <header>
       <h2>Settings</h2>
-      <button class="btn" id="settings-close" style="padding:4px 10px">✕</button>
+      <button type="button" class="btn" id="settings-close" style="padding:4px 10px">✕</button>
     </header>
     <div class="settings-body">
       <div class="set-group">
@@ -537,7 +535,7 @@
       <div class="set-group">
         <h3>Text size</h3>
         <div class="set-row">
-          <label>Scale</label>
+          <label for="text-scale">Scale</label>
           <input type="range" id="text-scale" min="0.85" max="1.35" step="0.05" value="1" />
         </div>
       </div>
@@ -566,12 +564,12 @@
           Numbers are stored in North American local format. Set how to dial them from your country.
         </p>
         <div class="form-row" style="margin-bottom:10px">
-          <label>Exit code (international prefix)</label>
-          <input id="dial-exit" type="text" placeholder="e.g. 011, 00, or leave blank for +" maxlength="8" style="width:100%;font:600 0.92rem var(--font);padding:8px 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;outline:none" />
+          <label for="dial-exit">Exit code (international prefix)</label>
+          <input id="dial-exit" type="text" placeholder="e.g. 011, 00, or leave blank for +" maxlength="8" />
         </div>
         <div class="form-row" style="margin-bottom:10px">
-          <label>Country code of numbers</label>
-          <input id="dial-cc" type="text" placeholder="1" maxlength="4" style="width:100%;font:600 0.92rem var(--font);padding:8px 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;outline:none" />
+          <label for="dial-cc">Country code of numbers</label>
+          <input id="dial-cc" type="text" placeholder="1" maxlength="4" />
         </div>
         <div class="set-row">
           <label>Apply to dial &amp; copy</label>
@@ -580,41 +578,10 @@
         <p id="dial-preview" style="font-size:0.78rem;color:var(--mute);margin-top:8px;font-family:var(--mono)"></p>
       </div>
       <div class="set-group">
-        <button class="btn" id="btn-reset-settings" style="width:100%">Reset appearance</button>
+        <button type="button" class="btn" id="btn-reset-settings" style="width:100%">Reset appearance</button>
       </div>
     </div>
   </aside>
-
-  <!-- Submit notice modal -->
-  <div class="modal-bg" id="modal">
-    <div class="modal" style="text-align:center">
-      <header style="justify-content:flex-end;border-bottom:0;padding-bottom:0">
-        <button class="btn" id="modal-x" style="padding:4px 10px">✕</button>
-      </header>
-      <div class="body" style="padding-top:0">
-        <img
-          src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm_logo.PNG"
-          alt="PayFoneMap"
-          style="max-width:160px;width:55%;height:auto;margin:0 auto 16px;display:block"
-        />
-        <h3 style="font-size:1.05rem;margin-bottom:12px">Submissions closed</h3>
-        <p style="font-size:0.92rem;color:var(--mute);line-height:1.5;margin-bottom:18px;text-align:left">
-          Submissions are no longer accepted on MaricaNet &amp; McPayphone.com and have now moved to PayFoneMap.
-        </p>
-        <a
-          class="btn primary"
-          id="modal-submit-link"
-          href="https://www.payfonemap.com/submit"
-          target="_blank"
-          rel="noopener"
-          style="display:inline-block;text-decoration:none;padding:11px 18px"
-        >Submit on PayFoneMap</a>
-      </div>
-      <div class="modal-actions" style="justify-content:center;border-top:0">
-        <button class="btn" id="modal-cancel">Close</button>
-      </div>
-    </div>
-  </div>
 
   <div id="toast"></div>
 
@@ -630,7 +597,6 @@
     };
     const PROVINCE_ORDER = ['ON','QC','BC','AB','MB','SK','NS','NB','NL','PE','NT','YT','NU','OTHER'];
 
-    // Seed: Canada archival numbers, tagged by province
     const SEED = [
       { province: 'QC', city: 'Ange-Gardien', landmark: '', number: '450-293-9077', notes: '' },
       { province: 'QC', city: 'Ange-Gardien', landmark: '', number: '450-293-6797', notes: '' },
@@ -734,11 +700,11 @@
         const raw = localStorage.getItem(SETTINGS_KEY);
         if (raw) settings = { ...settings, ...JSON.parse(raw) };
       } catch (_) {}
-      // Shared dark preference with index / directory pages
       try {
         const d = localStorage.getItem('maricanet-dark');
         if (d === '1') settings.darkMode = true;
         else if (d === '0') settings.darkMode = false;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) settings.darkMode = true;
       } catch (_) {}
       applySettings();
     }
@@ -753,7 +719,6 @@
       const body = document.body;
       const col = COLOURS.find(c => c.id === settings.colour) || COLOURS[0];
       root.style.setProperty('--accent', col.hex);
-      // soft accent
       root.style.setProperty('--accent-soft', settings.highContrast ? '#333' : col.hex + '22');
 
       const font = FONTS.find(f => f.id === settings.font) || FONTS[0];
@@ -765,7 +730,6 @@
       body.classList.toggle('inverted', !!settings.invert);
       body.classList.toggle('canada-mode', !!settings.canadaMode);
 
-      // UI state
       document.querySelectorAll('.swatch').forEach(s => {
         s.classList.toggle('active', s.dataset.id === settings.colour);
       });
@@ -793,12 +757,10 @@
       const local = digitsOnly(localNumber);
       if (!settings.useIntl) return local;
       const cc = digitsOnly(settings.countryCode) || '1';
-      // strip leading country code if already present in local number
       let national = local;
       if (national.startsWith(cc) && national.length > 10) {
         national = national.slice(cc.length);
       }
-      // classic NA: 10-digit national
       const exit = String(settings.exitCode || '').trim();
       if (exit) {
         return exit + cc + national;
@@ -808,10 +770,7 @@
 
     function displayNumber(localNumber) {
       if (!settings.useIntl) return localNumber;
-      const dial = formatForDial(localNumber);
-      // pretty-print a bit
-      if (dial.startsWith('+')) return dial;
-      return dial;
+      return formatForDial(localNumber);
     }
 
     function updateDialPreview() {
@@ -821,8 +780,7 @@
         el.textContent = 'Example: 416-363-1873 (local as stored)';
         return;
       }
-      const sample = formatForDial('416-363-1873');
-      el.textContent = 'Example: ' + sample;
+      el.textContent = 'Example: ' + formatForDial('416-363-1873');
     }
 
     function setToggle(id, on) {
@@ -836,7 +794,6 @@
         const raw = localStorage.getItem(STORAGE);
         if (raw) {
           entries = JSON.parse(raw);
-          // migrate old city-only format if needed
           entries = entries.map((e, i) => ({
             id: e.id || ('m-' + i),
             province: e.province || guessProvince(e.city),
@@ -892,7 +849,6 @@
     }
 
     function groupHierarchy(list) {
-      // province -> city -> rows
       const provMap = new Map();
       for (const e of list) {
         const p = e.province || 'OTHER';
@@ -902,7 +858,6 @@
         if (!cityMap.has(c)) cityMap.set(c, []);
         cityMap.get(c).push(e);
       }
-      // ordered provinces
       const ordered = [];
       for (const code of PROVINCE_ORDER) {
         if (provMap.has(code)) ordered.push([code, provMap.get(code)]);
@@ -916,6 +871,20 @@
       });
     }
 
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      toast(ok ? 'Copied ' + text : 'Copy failed');
+    }
+
     function render() {
       const list = filtered();
       const hierarchy = groupHierarchy(list);
@@ -927,7 +896,6 @@
       document.getElementById('filter-note').textContent =
         list.length !== entries.length ? ' (filtered)' : '';
 
-      // Province filter dropdown
       const used = [...new Set(entries.map(e => e.province))].filter(Boolean);
       const sel = document.getElementById('province-filter');
       const prev = sel.value;
@@ -938,7 +906,7 @@
 
       const dir = document.getElementById('directory');
       if (!hierarchy.length) {
-        dir.innerHTML = '<div class="empty-state">No numbers match.<br/>Try a different search or add one.</div>';
+        dir.innerHTML = '<div class="empty-state">No numbers match.<br/>Try a different search or <a href="../add.html">submit one</a>.</div>';
         return;
       }
 
@@ -957,7 +925,7 @@
                         <td class="landmark ${r.landmark ? '' : 'empty'}">${esc(r.landmark || '—')}</td>
                         <td class="number">
                           <a href="tel:${esc(formatForDial(r.number))}">${esc(displayNumber(r.number))}</a>
-                          <button class="copy-btn" data-num="${esc(formatForDial(r.number))}" title="Copy dial number">copy</button>
+                          <button type="button" class="copy-btn" data-num="${esc(formatForDial(r.number))}" title="Copy dial number">copy</button>
                         </td>
                         <td class="note">${esc(r.notes || '')}</td>
                       </tr>
@@ -973,7 +941,14 @@
       dir.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', ev => {
           ev.preventDefault();
-          navigator.clipboard.writeText(btn.dataset.num).then(() => toast('Copied ' + btn.dataset.num));
+          const text = btn.dataset.num;
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text)
+              .then(() => toast('Copied ' + text))
+              .catch(() => fallbackCopy(text));
+          } else {
+            fallbackCopy(text);
+          }
         });
       });
     }
@@ -1001,16 +976,6 @@
       document.getElementById('settings-backdrop').classList.remove('open');
     }
 
-    function openModal() {
-      document.getElementById('modal').classList.add('open');
-    }
-    function closeModal() {
-      document.getElementById('modal').classList.remove('open');
-    }
-
-
-
-    // Build settings UI
     document.getElementById('swatches').innerHTML = COLOURS.map(c =>
       `<button type="button" class="swatch" data-id="${c.id}" style="background:${c.hex}" title="${c.id}"></button>`
     ).join('');
@@ -1091,35 +1056,22 @@
 
     document.getElementById('btn-settings').addEventListener('click', openSettings);
 
-    function bindRegion(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener('change', function () {
-        if (this.value) window.location.href = this.value;
+    const regionNav = document.getElementById('region-nav');
+    if (regionNav) {
+      regionNav.addEventListener('change', function () {
+        if (!this.value) {
+          window.location.href = '../index.html';
+          return;
+        }
+        window.location.href = this.value;
       });
     }
-    bindRegion('region-nav');
-    bindRegion('region-nav-mobile');
-    const ham = document.getElementById('hamburger');
-    const panel = document.getElementById('mobile-panel');
-    if (ham && panel) {
-      ham.addEventListener('click', () => {
-        const open = panel.classList.toggle('open');
-        ham.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-    }
-    const btnSetMob = document.getElementById('btn-settings-mobile');
-    if (btnSetMob) btnSetMob.addEventListener('click', openSettings);
 
     document.getElementById('settings-close').addEventListener('click', closeSettings);
     document.getElementById('settings-backdrop').addEventListener('click', closeSettings);
 
     document.getElementById('q').addEventListener('input', e => { query = e.target.value.trim(); render(); });
     document.getElementById('province-filter').addEventListener('change', e => { provinceFilter = e.target.value; render(); });
-    document.getElementById('btn-add').addEventListener('click', openModal);
-    document.getElementById('modal-x').addEventListener('click', closeModal);
-    document.getElementById('modal-cancel').addEventListener('click', closeModal);
-    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 
     loadSettings();
     load();
