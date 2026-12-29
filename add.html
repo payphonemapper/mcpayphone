@@ -27,7 +27,7 @@
         --accent-soft: #3a2420;
       }
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font);
       background: var(--bg);
@@ -119,6 +119,7 @@
     }
 
     main { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+    .submit-wrap { max-width: 640px; margin: 0 auto; }
     .hero { margin-bottom: 28px; }
     .hero h1 {
       font-size: clamp(1.6rem, 4vw, 2.15rem);
@@ -139,7 +140,7 @@
       border: 2px solid var(--ink);
       border-radius: 4px;
       padding: 24px;
-      max-width: 640px;
+      width: 100%;
     }
     .fieldset {
       border: 0;
@@ -181,9 +182,9 @@
       margin-top: 4px;
     }
 
-    input[type="text"],
-    input[type="tel"],
-    .form-select {
+    .form-card input[type="text"],
+    .form-card input[type="tel"],
+    .form-card .form-select {
       width: 100%;
       font: 500 0.95rem var(--font);
       padding: 10px 12px;
@@ -193,13 +194,13 @@
       border-radius: 4px;
       outline: none;
     }
-    .form-select {
+    .form-card .form-select {
       padding-right: 30px;
       font-weight: 600;
     }
-    input[type="text"]:focus,
-    input[type="tel"]:focus,
-    .form-select:focus {
+    .form-card input[type="text"]:focus,
+    .form-card input[type="tel"]:focus,
+    .form-card .form-select:focus {
       border-color: var(--accent);
       background-color: var(--paper);
     }
@@ -308,14 +309,13 @@
       gap: 8px 16px;
       justify-content: space-between;
     }
-    footer a { color: var(--mute); }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" onerror="this.style.display='none'" />
+        <img src="https://raw.githubusercontent.com/payphonemapper/webimages/refs/heads/main/pfm2.png" alt="" decoding="async" onerror="this.style.display='none'" />
         MaricaNet <em>submit</em>
       </a>
       <a class="btn" href="index.html">Go back to main menu</a>
@@ -323,131 +323,132 @@
   </header>
 
   <main>
-    <section class="hero">
-      <h1>Submit a payphone.</h1>
-      <p>
-        Add a public payphone number and its location to the MaricaNet directory.
-      </p>
-    </section>
+    <div class="submit-wrap">
+      <section class="hero">
+        <h1>Submit a payphone.</h1>
+        <p>
+          Add a public payphone number and its location to the MaricaNet directory.
+        </p>
+      </section>
 
-    <form class="form-card" id="submit-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <!-- Web3Forms configuration -->
-      <input type="hidden" name="access_key" value="2eea487c-e6ed-4933-bb4d-da11b60330ec" />
-      <input type="hidden" name="subject" value="New Payphone Submission — MaricaNet" />
-      <input type="hidden" name="from_name" value="MaricaNet Submit" />
-      <!-- Honeypot spam trap (keep hidden) -->
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+      <form class="form-card" id="submit-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <!-- Web3Forms configuration -->
+        <input type="hidden" name="access_key" value="2eea487c-e6ed-4933-bb4d-da11b60330ec" />
+        <input type="hidden" name="subject" value="New Payphone Submission — MaricaNet" />
+        <input type="hidden" name="from_name" value="MaricaNet Submit" />
+        <!-- Honeypot spam trap (keep hidden) -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
 
-      <!-- Contributor -->
-      <fieldset class="fieldset">
-        <legend>Contributor</legend>
-        <div class="field">
-          <div class="field-label-row">
-            <label for="username">Name / Username</label>
-            <div class="info-wrap" id="username-info-wrap">
-              <button
-                type="button"
-                class="info-btn"
-                id="username-info-btn"
-                aria-label="Username policy"
-                aria-expanded="false"
-                aria-describedby="username-info-tip"
-              >i</button>
-              <div class="info-tip" id="username-info-tip" role="tooltip">
-                Usernames and handles must be appropriate. Offensive or impersonating names will not be listed.
+        <!-- Contributor -->
+        <fieldset class="fieldset">
+          <legend>Contributor</legend>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="username">Name / Username</label>
+              <div class="info-wrap" id="username-info-wrap">
+                <button
+                  type="button"
+                  class="info-btn"
+                  id="username-info-btn"
+                  aria-label="Username policy"
+                  aria-expanded="false"
+                  aria-describedby="username-info-tip"
+                >i</button>
+                <div class="info-tip" id="username-info-tip" role="tooltip">
+                  Usernames and handles must be appropriate. Offensive or impersonating names will not be listed.
+                </div>
               </div>
             </div>
-          </div>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="e.g. Jane Doe or @handle"
-            autocomplete="username"
-            required
-          />
-        </div>
-      </fieldset>
-
-      <!-- Phone number -->
-      <fieldset class="fieldset">
-        <legend>Payphone number</legend>
-        <div class="field">
-          <label for="phone">Calling code &amp; area code + phone number</label>
-          <div class="phone-row">
-            <select class="form-select" id="calling-code" name="callingCode" aria-label="Calling code">
-              <option value="+1" selected>🇨🇦 / 🇺🇸 +1</option>
-              <option value="+44">🇬🇧 +44</option>
-              <option value="+61">🇦🇺 +61</option>
-              <option value="+64">🇳🇿 +64</option>
-              <option value="+353">🇮🇪 +353</option>
-              <option value="+33">🇫🇷 +33</option>
-              <option value="+49">🇩🇪 +49</option>
-              <option value="+31">🇳🇱 +31</option>
-              <option value="+34">🇪🇸 +34</option>
-              <option value="+39">🇮🇹 +39</option>
-              <option value="+81">🇯🇵 +81</option>
-              <option value="+82">🇰🇷 +82</option>
-              <option value="+52">🇲🇽 +52</option>
-              <option value="+55">🇧🇷 +55</option>
-              <option value="+91">🇮🇳 +91</option>
-            </select>
             <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="705-999-1234"
-              inputmode="tel"
+              type="text"
+              id="username"
+              name="username"
+              placeholder="e.g. Jane Doe or @handle"
+              autocomplete="username"
               required
             />
           </div>
-          <p class="hint">Include the area code; omit the country calling code above.</p>
-        </div>
-      </fieldset>
+        </fieldset>
 
-      <!-- Location -->
-      <fieldset class="fieldset">
-        <legend>Location</legend>
-        <div class="field">
-          <label for="location-address">Coordinates or address</label>
-          <input
-            type="text"
-            id="location-address"
-            name="address"
-            placeholder="e.g. 44.7501, -79.8834 or 123 Main St"
-          />
-          <p class="hint">Provide at least one location detail below.</p>
-        </div>
-
-        <div class="grid-2">
+        <!-- Phone number -->
+        <fieldset class="fieldset">
+          <legend>Payphone number</legend>
           <div class="field">
-            <label for="country">Country</label>
-            <input type="text" id="country" name="country" placeholder="e.g. Canada" autocomplete="country-name" />
+            <label for="phone">Calling code &amp; area code + phone number</label>
+            <div class="phone-row">
+              <select class="form-select" id="calling-code" name="callingCode" aria-label="Calling code">
+                <option value="+1" selected>🇨🇦 / 🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+61">🇦🇺 +61</option>
+                <option value="+64">🇳🇿 +64</option>
+                <option value="+353">🇮🇪 +353</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+31">🇳🇱 +31</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+39">🇮🇹 +39</option>
+                <option value="+81">🇯🇵 +81</option>
+                <option value="+82">🇰🇷 +82</option>
+                <option value="+52">🇲🇽 +52</option>
+                <option value="+55">🇧🇷 +55</option>
+                <option value="+91">🇮🇳 +91</option>
+              </select>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="705-999-1234"
+                inputmode="tel"
+                required
+              />
+            </div>
+            <p class="hint">Include the area code; omit the country calling code above.</p>
           </div>
+        </fieldset>
+
+        <!-- Location -->
+        <fieldset class="fieldset">
+          <legend>Location</legend>
           <div class="field">
-            <label for="province">Province / State</label>
-            <input type="text" id="province" name="province" placeholder="e.g. Ontario" autocomplete="address-level1" />
+            <label for="location-address">Coordinates or address</label>
+            <input
+              type="text"
+              id="location-address"
+              name="address"
+              placeholder="e.g. 44.7501, -79.8834 or 123 Main St"
+            />
+            <p class="hint">Provide at least one location detail below.</p>
           </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" placeholder="e.g. Canada" autocomplete="country-name" />
+            </div>
+            <div class="field">
+              <label for="province">Province / State</label>
+              <input type="text" id="province" name="province" placeholder="e.g. Ontario" autocomplete="address-level1" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="postal">Postal code / ZIP code / Post code</label>
+            <input type="text" id="postal" name="postal" placeholder="e.g. M5V 1A1 or SW1Y 5BJ" autocomplete="postal-code" />
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="submit-btn">Submit payphone</button>
+          <button type="reset" class="btn">Clear</button>
         </div>
 
-        <div class="field" style="margin-top: 12px;">
-          <label for="postal">Postal code / ZIP code / Post code</label>
-          <input type="text" id="postal" name="postal" placeholder="e.g. M5V 1A1 or SW1Y 5BJ" autocomplete="postal-code" />
-        </div>
-      </fieldset>
-
-      <div class="form-actions">
-        <button type="submit" class="btn primary" id="submit-btn">Submit payphone</button>
-        <button type="reset" class="btn">Clear</button>
-      </div>
-
-      <div class="status-msg" id="status-msg" role="status" aria-live="polite"></div>
-    </form>
+        <div class="status-msg" id="status-msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
   </main>
 
   <footer>
     <span>MaricaNet</span>
-    <span><a href="https://marica.payfonemap.com">marica.payfonemap.com</a></span>
   </footer>
 
   <script>
